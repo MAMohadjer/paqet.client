@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+    <ImportedDeployApplication>True</ImportedDeployApplication>
+  </PropertyGroup>
+
+  <Import Project="Publish.Application.proj" Condition="'$(ImportedPublishApplication)' == ''" />
+
+  <PropertyGroup>
+    <BuildApplicationDeployPath>$(BuildApplicationPath)\Deploy</BuildApplicationDeployPath>
+  </PropertyGroup>
+
+  <Target Name="CleanDeployDirectory">
+    <RemoveDir Directories="$(BuildApplicationDeployPath)" />
+    <MakeDir Directories="$(BuildApplicationDeployPath)"/>
+  </Target>
+
+  <Target Name="DeployWin64Framework">
+    <MSBuild Projects="Deploy.Application.proj" Targets="DeployWin" Properties="PublishDir=$(Winx64FrameworkPath);DeployFile=$(BuildApplicationDeployPath)\paqet-client-windows-amd64-framwork-$(version)" />
+  </Target>
+
+  <Target Name="DeployWin64Standalone">
+    <MSBuild Projects="Deploy.Application.proj" Targets="DeployWin" Properties="PublishDir=$(Winx64StandalonePath);DeployFile=$(BuildApplicationDeployPath)\paqet-client-windows-amd64-$(version)" />
+  </Target>
+
+  <Target Name="DeployWin86Framework">
+    <MSBuild Projects="Deploy.Application.proj" Targets="DeployWin" Properties="PublishDir=$(Winx86FrameworkPath);DeployFile=$(BuildApplicationDeployPath)\paqet-client-windows-x86-framework-$(version)" />
+  </Target>
+
+  <Target Name="DeployWin86Standalone">
+    <MSBuild Projects="Deploy.Application.proj" Targets="DeployWin" Properties="PublishDir=$(Winx86StandalonePath);DeployFile=$(BuildApplicationDeployPath)\paqet-client-windows-x86-$(version)" />
+  </Target>
+
+  <Target Name="DeployLinux64Framework">
+    <MSBuild Projects="Deploy.Application.proj" Targets="DeployLinux" Properties="PublishDir=$(Linuxx64FrameworkPath);DeployFile=$(BuildApplicationDeployPath)\paqet-client-linux-amd64-framework-$(version)" />
+  </Target>
+
+  <Target Name="DeployLinux64Standalone">
+    <MSBuild Projects="Deploy.Application.proj" Targets="DeployLinux" Properties="PublishDir=$(Linuxx64StandalonePath);DeployFile=$(BuildApplicationDeployPath)\paqet-client-linux-amd64-$(version)" />
+  </Target>
+
+  <Target Name="DeployWin">
+    <ZipDirectory SourceDirectory="$(PublishDir)"
+                  DestinationFile="$(DeployFile).zip"
+                  Overwrite="true" />
+  </Target>
+
+  <Target Name="DeployLinux">
+    <Exec Command="tar -czf $(DeployFile).tar.gz -C $(PublishDir) ." />
+  </Target>
+
+  <Target Name="DeployApplication">
+    <CallTarget Targets="PublishApplication" />
+    <CallTarget Targets="CleanDeployDirectory" /> 
+    <!-- <CallTarget Targets="DeployWin64Framework" /> -->
+    <CallTarget Targets="DeployWin64Standalone" />
+    <!-- <CallTarget Targets="DeployWin86Framework" /> -->
+    <!-- <CallTarget Targets="DeployWin86Standalone" /> -->
+    <!-- <CallTarget Targets="DeployLinux64Framework" /> -->
+    <CallTarget Targets="DeployLinux64Standalone" />
+  </Target>
+
+</Project>

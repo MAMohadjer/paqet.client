@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Paqet.Client.Core/Paqet.Client.Core.csproj" />
+  <Project Path="Paqet.Client/Paqet.Client.csproj" />
+</Solution>

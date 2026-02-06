@@ -1,0 +1,6 @@
+﻿#interface: ""      #Network interface(en0, eth0, wlan0, etc.) (Wi-Fi, Ethernet, Cellular, etc.)
+#remoteIp: ""       #Remote Server Ipv4
+#remotePort: 9999   #Remote Server Port
+#proxyPort: 1080    #Proxy Port
+#shareProxy: false  #Is Proxy shared or not
+#encryptionKey: ""  #Encryption Key

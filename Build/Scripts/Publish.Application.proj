@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+    <ImportedPublishApplication>True</ImportedPublishApplication>
+  </PropertyGroup>
+
+  <Import Project="Build.Application.proj" Condition="'$(ImportedBuildApplication)' == ''" />
+
+  <PropertyGroup>
+    <Configuration>Release</Configuration>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <BuildApplicationPublishPath>$(BuildApplicationPath)\Publish</BuildApplicationPublishPath>
+    <BuildApplicationConfigurationPath>$(BuildApplicationPath)\Configuration</BuildApplicationConfigurationPath>
+    <Winx64FrameworkPath>$(BuildApplicationPublishPath)\Win-x64\Framework</Winx64FrameworkPath>
+    <Winx64StandalonePath>$(BuildApplicationPublishPath)\Win-x64\Standalone</Winx64StandalonePath>
+    <Winx86FrameworkPath>$(BuildApplicationPublishPath)\Win-x86\Framework</Winx86FrameworkPath>
+    <Winx86StandalonePath>$(BuildApplicationPublishPath)\Win-x86\Standalone</Winx86StandalonePath>
+    <Linuxx64FrameworkPath>$(BuildApplicationPublishPath)\Linux-x64\Framework</Linuxx64FrameworkPath>
+    <Linuxx64StandalonePath>$(BuildApplicationPublishPath)\Linux-x64\Standalone</Linuxx64StandalonePath>
+  </PropertyGroup>
+
+
+  <Target Name="CleanPublishDirectory">
+    <RemoveDir Directories="$(BuildApplicationPublishPath)" />
+  </Target>
+
+  <Target Name="PublishWin64-Framework">
+    <MSBuild Targets="Publish" Projects="Publish.Application.proj" Properties="PublishProfile=win-x64-framework;PublishPath=$(Winx64FrameworkPath);ExecutableAssemblyName=Paqet.Client;" /> 
+  </Target>
+
+  <Target Name="PublishWin64-Standalone">
+    <MSBuild Targets="Publish" Projects="Publish.Application.proj" Properties="PublishProfile=win-x64-standalone;PublishPath=$(Winx64StandalonePath);ExecutableAssemblyName=Paqet.Client;" /> 
+  </Target>
+
+  <Target Name="PublishWin86-Framework">
+    <MSBuild Targets="Publish" Projects="Publish.Application.proj" Properties="PublishProfile=win-x86-framework;PublishPath=$(Winx86FrameworkPath);ExecutableAssemblyName=Paqet.Client;" /> 
+  </Target>
+
+  <Target Name="PublishWin86-Standalone">
+    <MSBuild Targets="Publish" Projects="Publish.Application.proj" Properties="PublishProfile=win-x86-standalone;PublishPath=$(Winx86StandalonePath);ExecutableAssemblyName=Paqet.Client;" /> 
+  </Target>
+
+  <Target Name="PublishLinux64-Framework">
+    <MSBuild Targets="Publish" Projects="Publish.Application.proj" Properties="PublishProfile=linux-x64-framework;PublishPath=$(Linuxx64FrameworkPath);ExecutableAssemblyName=paqet_client;" /> 
+  </Target>
+
+  <Target Name="PublishLinux64-Standalone">
+    <MSBuild Targets="Publish" Projects="Publish.Application.proj" Properties="PublishProfile=linux-x64-standalone;PublishPath=$(Linuxx64StandalonePath);ExecutableAssemblyName=paqet_client;" /> 
+  </Target>
+
+
+  <Target Name="Publish">
+    <MSBuild Projects="$(BuildApplicationSourcesPath)\Paqet.Client\Paqet.Client.csproj" Properties="Configuration=$(Configuration);PublishProfile=$(PublishProfile);ExecutableAssemblyName=$(ExecutableAssemblyName);"  Targets="Publish" />
+    <Copy SourceFiles="$(BuildApplicationConfigurationPath)\config.yaml" DestinationFolder="$(PublishPath)" />
+  </Target>
+
+  <Target Name="PublishApplication">
+    <CallTarget Targets="Restore" />
+    <CallTarget Targets="CleanPublishDirectory" /> 
+    <!-- <CallTarget Targets="PublishWin64-Framework" /> -->
+    <CallTarget Targets="PublishWin64-Standalone" />
+    <!-- <CallTarget Targets="PublishWin86-Framework" /> -->
+    <!-- <CallTarget Targets="PublishWin86-Standalone" /> -->
+    <!-- <CallTarget Targets="PublishLinux64-Framework" /> -->
+    <CallTarget Targets="PublishLinux64-Standalone" />
+  </Target>
+
+</Project>

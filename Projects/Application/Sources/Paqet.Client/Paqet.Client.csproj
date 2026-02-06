@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x86;win-x64;linux-x64</RuntimeIdentifiers> 
+    <RootNamespace>Paqet.Client</RootNamespace>
+    <AssemblyName>Paqet.Client</AssemblyName>
+    <AssemblyName Condition="'$(ExecutableAssemblyName)' != '' ">$(ExecutableAssemblyName)</AssemblyName>
+    <Version>1.0</Version>
+    <OutputPath>..\..\Bin</OutputPath>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>None</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Paqet.Client.Core\Paqet.Client.Core.csproj" />
+    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.2" />
+  </ItemGroup>
+
+</Project>

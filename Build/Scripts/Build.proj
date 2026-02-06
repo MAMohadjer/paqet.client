@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+    <ImportedBuild>True</ImportedBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <BuildPath>$(MSBuildProjectDirectory)\..</BuildPath>
+    <BuildRootPath>$(BuildPath)\..</BuildRootPath>
+    <BuildProjectsPath>$(BuildRootPath)\Projects</BuildProjectsPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version Condition="'$(Version)' == ''">1.0</Version>
+  </PropertyGroup>
+
+</Project>

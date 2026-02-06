@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+    <ImportedBuildLibrary>True</ImportedBuildLibrary>
+  </PropertyGroup>
+
+  <Import Project="Build.proj" Condition="'$(ImportedBuild)' == ''" />
+
+  <PropertyGroup>
+    <BuildApplicationPath>$(BuildProjectsPath)\Application</BuildApplicationPath>
+    <BuildApplicationBinPath>$(BuildApplicationPath)\Bin</BuildApplicationBinPath>
+    <BuildApplicationSourcesPath>$(BuildApplicationPath)\Sources</BuildApplicationSourcesPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ApplicationVersion Condition="'$(ApplicationVersion)' == ''">$(Version)</ApplicationVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Configuration>Debug</Configuration>
+  </PropertyGroup>
+
+  <Target Name="Restore">
+    <MSBuild Projects="$(BuildApplicationSourcesPath)\Paqet.Client\Paqet.Client.csproj" Targets="Restore" />
+  </Target>
+
+  <Target Name="Compile">
+    <MSBuild Projects="$(BuildApplicationSourcesPath)\Paqet.Client\Paqet.Client.csproj" Properties="Configuration=$(Configuration)"  Targets="Rebuild" />
+  </Target>
+
+  <Target Name="Build">
+    <CallTarget Targets="Restore" />
+    <CallTarget Targets="Compile" />
+  </Target>
+
+</Project>
